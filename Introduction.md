@@ -1,1 +1,3 @@
-This wiki has information about the architecture decisions for bld and analysis of all its features.
+Bld is a CI/CD tool that targets to build CI/CD pipelines both in a local environment and in a server. 
+
+This was a problem a couple of years back when setting up a home lab, with all then CI/CD pipeline projects where either cloud only or a local deployment required to run a server. So the initial target of Bld was to make sure that pipelines run locally and then further developed to have a server mode as well.
