@@ -5,6 +5,7 @@ Additionally the project requires some external dependencies:
 - pkg-config
 - libssl-dev
 - libsqlite3-dev
+- (optional) docker
 
 > The package names are for Debian based distributions, install the appropriate packages on your distribution of choice.
 
