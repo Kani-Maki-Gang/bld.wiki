@@ -2,7 +2,7 @@ Bld is a CI/CD tool that targets to build pipelines both in a local environment 
 
 A couple of years back when setting up a home lab, I had the problem with all the CI/CD projects being either cloud only or a local deployment required to run a server. So the inception for the tool was to have be able to run pipelines locally the same way they would run on a server. Once that was done, a server mode was added in order to dispatch builds on other machines.
 
-If you have followed the Building page of the wiki and have a Bld binary available, you can execute the below commands to initialize a Bld directory.
+If you have followed the [Building](https://github.com/kostas-vl/bld/wiki/Building) page of the wiki and have a Bld binary available, you can execute the below commands to initialize a Bld directory.
 ```bash
 $ bld init
 ```
