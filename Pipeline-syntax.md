@@ -162,11 +162,15 @@ Another way to call a pipeline is to define an invoke operation, this means that
 name: Example pipeline for invoking another pipeline
 runs-on: machine
 
+invoke:
+- name: Invoking a server
+  server: some_bld_server_name
+  pipeline: example-1.yaml
+
 steps:
 - name: Call another pipeline and list a directory
   invoke:
-  - server: some_bld_server_name
-    pipeline: example-1.yaml
+  - Invoking a server
   exec:
   - ls ./some_directory
 ```
@@ -181,16 +185,20 @@ variables:
 - first_parent_variable: goodevening world
 - second_parent_variable: goodnight world
 
+invoke:
+- name: Invoking a server
+  server: some_bld_server_name
+  pipeline: example-1.yaml
+  variables:
+  - first_variable: hello world
+  - second_variable: bld:var:first_parent_variable
+  environment:
+  - first_env_variable: bld:var:second_parent_variable
+
 steps:
 - name: Call another pipeline and list a directory
   invoke:
-  - server: some_bld_server_name
-    pipeline: example-1.yaml
-    variables:
-    - first_variable: hello world
-    - second_variable: bld:var:first_parent_variable
-    environment:
-    - first_env_variable: bld:var:second_parent_variable
+  - Invoking a server
   exec:
   - ls ./some_directory
 ```
