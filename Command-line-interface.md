@@ -35,7 +35,7 @@ __usage__
 $ bld config
 ``` 
 
-#Hist
+# Hist
 The `hist` sub-command will fetch execution history of pipelines on a Bld server.
 
 __options__
