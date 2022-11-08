@@ -1,0 +1,5 @@
+* [Home](https://github.com/kostas-vl/bld/wiki)
+* [Building](https://github.com/kostas-vl/bld/wiki/Building)
+   * [Compiler](https://github.com/kostas-vl/bld/wiki/Building#compiler)
+   * [External dependencies](https://github.com/kostas-vl/bld/wiki/Building#external-dependencies)
+   * [Build instructions](https://github.com/kostas-vl/bld/wiki/Building#build-instructions)
