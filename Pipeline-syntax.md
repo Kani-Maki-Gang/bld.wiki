@@ -1,6 +1,6 @@
 This page is dedicated in explaining the syntax of the pipeline files with examples.
 
-## Top level statements
+# Top level statements
 The list of top level sections for a pipeline are:
 - __name__: A name that will be printed on the execution log.
 - __runs-on__: The target run platform that can either be `machine` or the name of a docker image.
@@ -25,7 +25,7 @@ steps:
   - ls
 ```
 
-## Variables
+# Variables
 The previous example is rather specific, we could enhance our pipeline with a variable to either list the content of the target_directory or another one specified when using the `run` subcommand. Below is a configured pipeline with a variable
 
 ```yaml
@@ -72,7 +72,7 @@ And set new values using the cli
 $ bld run -p example.yaml -v first_directory=some_path -v second_directory=some_other_path -v third_directory=some_yet_another_path
 ```
 
-## Environment variables
+# Environment variables
 Just like with variables, environment variables are defined as an array of name and default value, but they can used with the `bld:env:` prefix or use the syntax $ syntax. 
 
 ```yaml
@@ -96,7 +96,7 @@ And specify a different value using the `-e` or `--environment` of the `run` sub
 $ bld run -p example.yaml -e first_directory=some_path -e second_directory=some_other_path
 ```
 
-## Artifacts
+# Artifacts
 This section can be used to send or fetch files to or from a container created by a run. For example let say we create a pipeline that will create a file in an `ubuntu` container and then fetch it on the current machine.
 
 ```yaml
@@ -117,7 +117,7 @@ artifacts:
 
 The artifacts section supports methods `get` to retrieve files and `push` to send files to the container. Additionally the `after` section can be omitted in order for the operation to execute before any step.
 
-## Steps
+# Steps
 The `steps` section describes a set of commands to be executed, pipelines to be called or invoked. Lets look at an example where there are multiple steps in a pipeline for listing contents of a directory, creating a sample file and using curl to see the IP address of the machine.
 
 ```yaml
