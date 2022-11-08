@@ -1,4 +1,4 @@
-## How to start a server
+# How to start a server
 Bld has configuration options for running in server mode. In a brand new project you can run
 ```bash
 $ bld init -s
@@ -12,7 +12,7 @@ $ bld server
 $ bld -v server # run with verbosity and see debug logs
 ```
 
-## Running a server pipeline
+# Running a server pipeline
 For this section let's say that you have deployed a bld server on a VM or container and want to run a pipeline on it. To do this you need first to target that server in your project's `config.yaml` file
 
 ```yaml
