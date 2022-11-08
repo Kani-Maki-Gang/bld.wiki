@@ -1,9 +1,9 @@
-## What is Bld
+# What is Bld
 Bld is a CI/CD tool that targets to build pipelines both in a local environment and in a server. 
 
 A couple of years back when setting up a home lab, I had the problem with all the CI/CD projects being either cloud only or a local deployment required to run a server. So the inception for the tool was to have be able to run pipelines locally the same way they would run on a server. Once that was done, a server mode was added in order to dispatch builds on other machines.
 
-## Creating a project
+# Creating a project
 If you have followed the [Building](https://github.com/kostas-vl/bld/wiki/Building) page of the wiki and have a Bld binary available, you can execute the below commands to initialize a Bld directory.
 ```bash
 $ bld init
@@ -27,7 +27,7 @@ steps:
   - echo 'hello world'
 ```
 
-## Creating pipelines
+# Creating pipelines
 In order to make new pipelines, you just need to create a yaml file under the `.bld` directory. For better structure you can add pipelines in directories and give the relative path to bld.
 
 For example given a sample project you might want to have a build and deploy pipelines, the structure could be done as
