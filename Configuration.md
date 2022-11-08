@@ -31,7 +31,7 @@ The `local` section of the configuration has the below options available
   * __method__: A text option between oauth2 and ldap (work in progress).
   * __validation-url__: Usable only with the oauth2 method, and is a url that the bld server will use to validate a user.
 
-## Remote section
+## Remote configuration
 The `remote` section of the config file is an array of servers that can be targeted. The available options are below.
 * __server__: The name used to target this entry.
 * __host__: The host address of the server.
