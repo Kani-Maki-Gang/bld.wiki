@@ -1,7 +1,7 @@
-## How to configure bld
+# How to configure bld
 You can edit the `config.yaml` file inside a `.bld` directory in order to configure both local options and add new target bld servers.
 
-## Local configuration
+# Local configuration
 The `local` section of the configuration has the below options available
 * __ha-mode__ (work in progress): A boolean that can enable high availability mode for a server.
 * __node-id__ (work in progress): A number that indicates the id of a server while in high availability mode.
@@ -31,7 +31,7 @@ The `local` section of the configuration has the below options available
   * __method__: A text option between oauth2 and ldap (work in progress).
   * __validation-url__: Usable only with the oauth2 method, and is a url that the bld server will use to validate a user.
 
-## Remote configuration
+# Remote configuration
 The `remote` section of the config file is an array of servers that can be targeted. The available options are below.
 * __server__: The name used to target this entry.
 * __host__: The host address of the server.
@@ -50,7 +50,7 @@ The `remote` section of the config file is an array of servers that can be targe
 
 * __same-auth-as__: A text that can be the name of another server on the remote list and will enable the auth section of that section to be reused.
 
-## Putting it all together
+# Putting it all together
 Below is an example configuration with all of the above options
 
 ```yaml
