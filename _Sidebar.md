@@ -20,3 +20,4 @@
    - [Local configuration](https://github.com/kostas-vl/bld/wiki/Configuration#local-configuration)
    - [Remote configuration](https://github.com/kostas-vl/bld/wiki/Configuration#remote-configuration)
    - [Putting it all together](https://github.com/kostas-vl/bld/wiki/Configuration#putting-it-all-together)
+- [__Command line interface__](https://github.com/kostas-vl/bld/wiki/Command-line-interface)
