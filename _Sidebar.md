@@ -1,5 +1,3 @@
-### [__Home__](https://github.com/kostas-vl/bld/wiki)
-
 ### [__Getting started__](https://github.com/kostas-vl/bld/wiki/Getting-started)
 - [What is Bld](https://github.com/kostas-vl/bld/wiki/Getting-started#what-is-bld)
 - [Building](https://github.com/kostas-vl/bld/wiki/Getting-started#building)
