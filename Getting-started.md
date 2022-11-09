@@ -28,7 +28,7 @@ $ ./target/release/bld --version
 > The project currently targets only Linux. It has not been tested on Windows or Macos.
 
 # Creating a project
-If you have followed the [Building](https://github.com/kostas-vl/bld/wiki/Building) page of the wiki and have a Bld binary available, you can execute the below commands to initialize a Bld directory.
+If you have followed the above Building section and have a Bld binary available, you can execute the below commands to initialize a Bld directory.
 ```bash
 $ bld init
 ```
