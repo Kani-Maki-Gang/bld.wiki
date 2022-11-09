@@ -1,12 +1,8 @@
 #### [__Home__](https://github.com/kostas-vl/bld/wiki)
 
-##### [__Building__](https://github.com/kostas-vl/bld/wiki/Building)
-- [Compiler](https://github.com/kostas-vl/bld/wiki/Building#compiler)
-- [External dependencies](https://github.com/kostas-vl/bld/wiki/Building#external-dependencies)
-- [Build instructions](https://github.com/kostas-vl/bld/wiki/Building#build-instructions)
-
 ##### [__Getting started__](https://github.com/kostas-vl/bld/wiki/Getting-started)
 - [What is Bld](https://github.com/kostas-vl/bld/wiki/Getting-started#what-is-bld)
+- [Building](https://github.com/kostas-vl/bld/wiki/Getting-started#building)
 - [Creating a project](https://github.com/kostas-vl/bld/wiki/Getting-started#creating-a-project)
 - [Creating pipelines](https://github.com/kostas-vl/bld/wiki/Getting-started#creating-pipelines)
 
