@@ -1,6 +1,6 @@
 Welcome to the Bld wiki!
 
-Here we document various details about it's usage, architecture decisions and internals. You can start by visiting these pages
+Here we document various details about it's usage, architecture and internals. You can start by visiting these pages
 * [Getting started](https://github.com/kostas-vl/bld/wiki/Getting-started)
 * [Pipeline syntax](https://github.com/kostas-vl/bld/wiki/Pipeline-syntax)
 * [Server mode](https://github.com/kostas-vl/bld/wiki/Server-mode)
