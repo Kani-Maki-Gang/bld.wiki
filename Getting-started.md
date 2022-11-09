@@ -3,6 +3,30 @@ Bld is a CI/CD tool that targets to build pipelines both in a local environment 
 
 A couple of years back when setting up a home lab, I had the problem with all the CI/CD projects being either cloud only or a local deployment required to run a server. So the inception for the tool was to have be able to run pipelines locally the same way they would run on a server. Once that was done, a server mode was added in order to dispatch builds on other machines.
 
+# Building
+Bld is built using the Rust programming language so you will need a [Rust installation](https://www.rust-lang.org/tools/install) in order to compile it.
+
+### External dependencies
+Additionally the project requires some external dependencies:
+- build-essential
+- pkg-config
+- libssl-dev
+- libsqlite3-dev
+- (optional) docker
+
+> The package names are for Debian based distributions, install the appropriate packages on your distribution of choice.
+
+### Build instructions
+Once you have installed all of the above, you can build the project as follows
+```bash
+$ git clone https://github.com/kostas-vl/bld.git
+$ cd bld
+$ cargo build --release
+$ ./target/release/bld --version
+```
+
+> The project currently targets only Linux. It has not been tested on Windows or Macos.
+
 # Creating a project
 If you have followed the [Building](https://github.com/kostas-vl/bld/wiki/Building) page of the wiki and have a Bld binary available, you can execute the below commands to initialize a Bld directory.
 ```bash
