@@ -22,6 +22,8 @@
 - [Remote configuration](https://github.com/kostas-vl/bld/wiki/Configuration#remote-configuration)
 - [Putting it all together](https://github.com/kostas-vl/bld/wiki/Configuration#putting-it-all-together)
 
+#### [__Examples__](https://github.com/kostas-vl/bld/wiki/Examples)
+
 #### [__Command line interface__](https://github.com/kostas-vl/bld/wiki/Command-line-interface)
 - [Login](https://github.com/kostas-vl/bld/wiki/Command-line-interface#login)
 - [Config](https://github.com/kostas-vl/bld/wiki/Command-line-interface#config)
@@ -40,4 +42,4 @@
 - [Worker](https://github.com/kostas-vl/bld/wiki/Command-line-interface#worker)
 - [Help](https://github.com/kostas-vl/bld/wiki/Command-line-interface#help)
 
-#### [__Examples__](https://github.com/kostas-vl/bld/wiki/Examples)
+
