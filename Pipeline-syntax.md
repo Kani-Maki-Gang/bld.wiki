@@ -11,6 +11,7 @@ The list of top level sections for a pipeline are:
 - __variables__: An array of variables that can be used to dynamically replace sections of a step command.
 - __environment__: An array of environment variables that will be set when executing a step command.
 - __artifacts__: An array that can configure operations for sending or fetching artifacts from a `container`.
+- __external__: An array that can configure execution of other pipelines either in the same Bld instance or to a target server.
 - __steps__: An array of command to execute, pipelines to call or invoke in a server.
 
 Let's take for example the below pipeline, with the file name example.yaml, that needs to run on the current `machine` and list all files in a directory
@@ -117,8 +118,56 @@ artifacts:
 
 The artifacts section supports methods `get` to retrieve files and `push` to send files to the container. Additionally the `after` section can be omitted in order for the operation to execute before any step.
 
+# External
+The `external` section can used to declare information about another pipeline (either local or on a remote server) and be invoked by steps section. Let's see an example with a parent pipeline called `parent.yaml` that needs to execute a child pipeline called `child.yaml`.
+
+```yaml
+pipeline: Parent pipeline
+runs-on: ubuntu
+
+external:
+- name: Execute child pipeline
+  pipeline: child.yaml
+
+steps:
+- name: Do execute child
+  external:
+  - Execute child pipeline
+```
+
+The above is the simplest form of executing another pipeline locally, but a server option can be provided if the run of the child pipeline needs to be done in another machine. Lets change the above example inorder to invoke the child pipeline to a Bld server called `demo`.
+
+```yaml
+pipeline: Parent pipeline
+runs-on: ubuntu
+
+external:
+- name: Execute child pipeline
+  server: demo
+  pipeline: child.yaml
+
+steps:
+- name: Do execute child
+  external:
+  - Execute child pipeline
+```
+
+The `external` section can be configured to pass both variables and environment variables to the target pipeline. See the below example for configuring them
+
+```yaml
+external:
+- name: Execute child pipeline
+  pipeline: child.yaml
+  variables:
+  - variable1: hello
+  - variable2: world
+  environment:
+  - env1: hello world
+```
+
+
 # Steps
-The `steps` section describes a set of commands to be executed, pipelines to be called or invoked. Lets look at an example where there are multiple steps in a pipeline for listing contents of a directory, creating a sample file and using curl to see the IP address of the machine.
+The `steps` section describes a set of commands to be executed or external pipelines to be invoked. Lets look at an example where there are multiple steps in a pipeline for listing contents of a directory, creating a sample file and using curl to see the IP address of the machine.
 
 ```yaml
 name: Example pipeline for multiple steps
@@ -147,63 +196,37 @@ Let's consider now that the above pipeline was called `example-1.yaml` and we wa
 name: Example pipeline for calling another pipeline
 runs-on: machine
 
-steps:
-- name: Call another pipeline and list a directory
-  call:
-  - example-1.yaml
-  exec:
-  - ls ./some_directory
-```
-When calling another pipeline internally Bld will execute each step as part of the same runner instance, so context will be passed from parent to child, meaning that variables and environment variables need to be defined for both the parent pipeline and child pipeline in order to their value to be passed on to the child.
-
-Another way to call a pipeline is to define an invoke operation, this means that you specify a bld server that the pipeline will run on. For example, as with the previous 2 pipelines, below is how we would replace a call with an invoke.
-
-``` yaml
-name: Example pipeline for invoking another pipeline
-runs-on: machine
-
-invoke:
-- name: Invoking a server
-  server: some_bld_server_name
+external:
+- name: Call example-1
   pipeline: example-1.yaml
 
 steps:
 - name: Call another pipeline and list a directory
-  invoke:
-  - Invoking a server
+  external:
+  - Call example-1
   exec:
   - ls ./some_directory
 ```
 
-Since invoking a pipeline, means that it will execute on another runner, then you have to pass variables and environment variables explicitly.
+You can use the `working_dir` option to change the target directory for a specific step as show below
 
-``` yaml
-name: Example pipeline for calling another pipeline
-runs-on: machine
-
-variables:
-- first_parent_variable: goodevening world
-- second_parent_variable: goodnight world
-
-invoke:
-- name: Invoking a server
-  server: some_bld_server_name
-  pipeline: example-1.yaml
-  variables:
-  - first_variable: hello world
-  - second_variable: bld:var:first_parent_variable
-  environment:
-  - first_env_variable: bld:var:second_parent_variable
+```yaml
+name: Example pipeline
+runs-on: ubuntu
 
 steps:
-- name: Call another pipeline and list a directory
-  invoke:
-  - Invoking a server
+- name: First step
+  working-dir: /some/working/directory
   exec:
-  - ls ./some_directory
+  - ls ./subdirectory
+  - rm ./subdirectory/file
+
+- name: Second step
+  working-dir: /another/working/directory
+  exec:
+  - ls ./some-other-dir/
 ```
 
-Remember that the order of execution for a step is always
-1. __invoke__
-2. __call__
+Note here that the order of execution for a step is always
+1. __external__
 3. __exec__
