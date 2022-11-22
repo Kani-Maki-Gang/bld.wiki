@@ -15,6 +15,8 @@
 ### [__Server mode__](https://github.com/kostas-vl/bld/wiki/Server-mode)
 - [How to start a server](https://github.com/kostas-vl/bld/wiki/Server-mode#how-to-start-a-server)
 - [Running a server pipeline](https://github.com/kostas-vl/bld/wiki/Server-mode#running-a-server-pipeline)
+- [Authentication](https://github.com/kostas-vl/bld/wiki/Server-mode#authentication)
+- [TLS](https://github.com/kostas-vl/bld/wiki/Server-mode#tls)
 
 ### [__Configuration__](https://github.com/kostas-vl/bld/wiki/Configuration)
 - [How to configure bld](https://github.com/kostas-vl/bld/wiki/Configuration#how-to-configure-bld)
