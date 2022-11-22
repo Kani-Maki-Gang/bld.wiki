@@ -49,3 +49,103 @@ $ bld run -s example_server -p sample.yaml
 ```
 
 This will start the execution on the server side and keep a web socket connection in order to see in real time the output of the pipeline. Use the `-d` flag to detach from the run. This will send a request to start the run and return immediately.
+
+# Authentication
+
+Server mode does not have it's own authentication method but it uses external authentication services. In the future multiple ways of
+authentication will be supported. The only current method is using an existing oauth2 service (Github, Google, Microsoft etc).
+Below is an example of authentication using a Github oauth2 app.
+
+## Configuration of client to login using github
+The below example assumes that a github oauth2 app has been setup.
+```yaml
+local:
+  docker-url: tcp://127.0.0.1:2376
+remote:
+  - server: local_srv
+    host: 127.0.0.1
+    port: 6080
+    auth:
+      method: oauth2
+      auth-url: https://github.com/login/oauth/authorize
+      token-url: https://github.com/login/oauth/access_token
+      client-id: your_oauth2_app_client_id
+      client-secret: your_oauth2_app_client_secret
+      scopes: ["public_repo", "user:email"]
+  - server: local_srv_2
+    host: 127.0.0.1
+    port: 6090
+    same-auth-as: local_srv
+```
+
+## Configuration of server to validate user using github
+This will send a request to the provided validation url in order to fetch the user info.
+```yaml
+local:
+    enable-server: true
+    server:
+      host: 127.0.0.1
+      port: 6080
+    auth:
+      method: oauth2
+      validation-url: https://api.github.com/user
+    logs: .bld/logs
+    db: .bld/db
+    docker-url: tcp://127.0.0.1:2376
+```
+
+## Login process
+```bash
+# Use the login command to generate a url that will provide you with a code and state
+# tokens used for the auth process
+$ bld login
+
+# Or use -s to specify the server name
+$ bld login -s local_srv
+
+Open the printed url in a browser in order to login with the specified oauth2 provider.
+
+https://github.com/login/oauth/authorize?response_type=code&client_id=your_oauth2_client_id&state=some_state_token&code_challenge=some_generated_code_challenge&code_challenge_method=the_code_challenge_method&redirect_uri=http%3A%2F%2F127.0.0.1%3A6080%2FauthRedirect&scope=public_repo+user%3Aemail
+
+After logging in input both the provided code and state here.
+code:
+
+state:
+
+# At this point by navigating to the generated url you will be able to get the code and state. Copy it to your terminal and a new
+# token will be created under .bld/oauth2 directory on a file with the target server as name.
+```
+
+# TLS
+
+Server mode can be configured to use a certificate for https and wss connections. For most cases having the server behind a battle tested reverse proxy would be best.
+
+To configure the certificate see the below example
+```yaml
+local:
+    server:
+        host: 127.0.0.1
+        port: 6080
+        tls:
+            cert-chain: /path/to/server/certificate
+            private-key: /path/to/server/private-key
+    supervisor:
+        host: 127.0.0.1
+        port: 7080
+        tls:
+            cert-chain: /path/to/supervisor/certificate
+            private-key: /path/to/supervisor/private-key
+
+```
+The certificate should be of type PEM. Setting the tls option for the supervisor means that all communications between the server and the supervisor will be done using https and wss.
+
+Connecting to a server with enabled tls, the local configuration should have the option of tls set to true, as seen in the below example.
+```yaml
+local:
+    docker-url: tcp://127.0.0.1:2376
+remote:
+    - server: local_srv
+      host: 127.0.0.1
+      port: 6080
+      tls: true
+```
