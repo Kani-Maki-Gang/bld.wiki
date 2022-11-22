@@ -10,6 +10,7 @@
 - [Top level statements](https://github.com/kostas-vl/bld/wiki/Pipeline-syntax#top-level-statements)
 - [Variables](https://github.com/kostas-vl/bld/wiki/Pipeline-syntax#variables)
 - [Environment variables](https://github.com/kostas-vl/bld/wiki/Pipeline-syntax#environment-variables)
+- [Artifacts](https://github.com/kostas-vl/bld/wiki/Pipeline-syntax#artifacts)
 - [External](https://github.com/kostas-vl/bld/wiki/Pipeline-syntax#external)
 - [Steps](https://github.com/kostas-vl/bld/wiki/Pipeline-syntax#steps)
 
