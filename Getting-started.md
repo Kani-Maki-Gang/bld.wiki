@@ -44,7 +44,8 @@ The pipeline will execute on your machine, but it can be changed to target a doc
 
 ```yaml
 name: Default Pipeline
-runs-on: ubuntu
+runs_on: ubuntu
+version: 1
 steps: 
 - name: echo 
   exec:
