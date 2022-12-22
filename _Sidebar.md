@@ -32,6 +32,7 @@
 
 ### [__Command line interface__](https://github.com/kostas-vl/bld/wiki/Command-line-interface)
 - [Login](https://github.com/kostas-vl/bld/wiki/Command-line-interface#login)
+- [Check](https://github.com/kostas-vl/bld/wiki/Command-line-interface#check)
 - [Config](https://github.com/kostas-vl/bld/wiki/Command-line-interface#config)
 - [Hist](https://github.com/kostas-vl/bld/wiki/Command-line-interface#hist)
 - [Init](https://github.com/kostas-vl/bld/wiki/Command-line-interface#init)
