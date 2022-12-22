@@ -3,11 +3,12 @@ This is an example pipeline for building a dotnet project in a container and cop
 
 ```yaml
 name: Example dotnet pipeline
-runs-on: mcr.microsoft.com/dotnet/sdk:6.0-focal
+runs_on: mcr.microsoft.com/dotnet/sdk:6.0-focal
+version: 1
 
 variables:
-- BRANCH: master
-- CONFIG: release
+  BRANCH: master
+  CONFIG: release
 
 steps:
 - name: Fetch repository
@@ -15,7 +16,7 @@ steps:
   - git clone -b bld:var:BRANCH https://some-url-to-the-example-project-repository
 
 - name: Build project
-  working-dir: /example_project
+  working_dir: /example_project
   exec:
   - dotnet build -c bld:var:CONFIG
 
@@ -31,11 +32,12 @@ This is an example for building a nodejs project in a container and copying the 
 
 ```yaml
 name: Example nodejs pipeline
-runs-on: node:16.14.2
+runs_on: node:16.14.2
+version: 1
 
 variables:
-- BRANCH: master
-- SCRIPT: build-prod
+  BRANCH: master
+  SCRIPT: build-prod
 
 steps:
 - name: Fetch repository
