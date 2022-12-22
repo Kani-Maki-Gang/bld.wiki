@@ -17,7 +17,7 @@ For this section let's say that you have deployed a bld server on a VM or contai
 
 ```yaml
 local:
-  docker-url: tcp://127.0.0.1:2376
+  docker_url: tcp://127.0.0.1:2376
 
 remote:
 - server: example_server
@@ -60,38 +60,38 @@ Below is an example of authentication using a Github oauth2 app.
 The below example assumes that a github oauth2 app has been setup.
 ```yaml
 local:
-  docker-url: tcp://127.0.0.1:2376
+  docker_url: tcp://127.0.0.1:2376
 remote:
   - server: local_srv
     host: 127.0.0.1
     port: 6080
     auth:
       method: oauth2
-      auth-url: https://github.com/login/oauth/authorize
-      token-url: https://github.com/login/oauth/access_token
-      client-id: your_oauth2_app_client_id
-      client-secret: your_oauth2_app_client_secret
+      auth_url: https://github.com/login/oauth/authorize
+      token_url: https://github.com/login/oauth/access_token
+      client_id: your_oauth2_app_client_id
+      client_secret: your_oauth2_app_client_secret
       scopes: ["public_repo", "user:email"]
   - server: local_srv_2
     host: 127.0.0.1
     port: 6090
-    same-auth-as: local_srv
+    same_auth_as: local_srv
 ```
 
 ## Configuration of server to validate user using github
 This will send a request to the provided validation url in order to fetch the user info.
 ```yaml
 local:
-    enable-server: true
+    enable_server: true
     server:
       host: 127.0.0.1
       port: 6080
     auth:
       method: oauth2
-      validation-url: https://api.github.com/user
+      validation_url: https://api.github.com/user
     logs: .bld/logs
     db: .bld/db
-    docker-url: tcp://127.0.0.1:2376
+    docker_url: tcp://127.0.0.1:2376
 ```
 
 ## Login process
@@ -127,14 +127,14 @@ local:
         host: 127.0.0.1
         port: 6080
         tls:
-            cert-chain: /path/to/server/certificate
-            private-key: /path/to/server/private-key
+            cert_chain: /path/to/server/certificate
+            private_key: /path/to/server/private-key
     supervisor:
         host: 127.0.0.1
         port: 7080
         tls:
-            cert-chain: /path/to/supervisor/certificate
-            private-key: /path/to/supervisor/private-key
+            cert_chain: /path/to/supervisor/certificate
+            private_key: /path/to/supervisor/private-key
 
 ```
 The certificate should be of type PEM. Setting the tls option for the supervisor means that all communications between the server and the supervisor will be done using https and wss.
@@ -142,7 +142,7 @@ The certificate should be of type PEM. Setting the tls option for the supervisor
 Connecting to a server with enabled tls, the local configuration should have the option of tls set to true, as seen in the below example.
 ```yaml
 local:
-    docker-url: tcp://127.0.0.1:2376
+    docker_url: tcp://127.0.0.1:2376
 remote:
     - server: local_srv
       host: 127.0.0.1
