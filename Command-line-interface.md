@@ -22,6 +22,21 @@ state:
 # At this point by navigating to the generated url you will be able to get the code and state. Copy it to your terminal and a new
 # token will be created under .bld/oauth2 directory on a file with the target server as name.
 ```
+# Check
+The `check` sub-command will validate a pipeline file for errors.
+
+__options__
+* -p, --pipeline: Path to pipeline script [default: default.yaml]
+* -s, --server:  name of the server to run the pipeline
+* -h, --help:  help information
+* -V, --version: version information
+
+__usage__
+```bash
+$ bld check
+$ bld check -p example_pipeline.yaml
+$ bld check -s local_server -p example_pipeline.yaml
+```
 
 # Config
 The `config` sub-command lists all of Bld's configuration. This will also print configuration options that you might not have set but bld will assign a default value to.
