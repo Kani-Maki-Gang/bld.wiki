@@ -69,3 +69,6 @@ And the pipelines can be run with their relative path inside the `.bld` director
 $ bld run -p sample/build.yaml
 $ bld run -p sample/deploy.yaml
 ```
+
+# Graceful shutdown
+Since each run could create and run container as well as issue remote runs to bld servers, the cli handles the SIGINT and SIGTERM signals in order to properly cleanup all of the external components. To be noted that the stop command which stops a pipeline running on a server, can be used for a graceful early shutdown of a pipeline. 
