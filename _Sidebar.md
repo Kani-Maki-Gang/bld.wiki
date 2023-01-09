@@ -5,6 +5,7 @@
 - [Building](https://github.com/kostas-vl/bld/wiki/Getting-started#building)
 - [Creating a project](https://github.com/kostas-vl/bld/wiki/Getting-started#creating-a-project)
 - [Creating pipelines](https://github.com/kostas-vl/bld/wiki/Getting-started#creating-pipelines)
+- [Graceful shutdown](https://github.com/kostas-vl/bld/wiki/Getting-started#graceful-shutdown)
 
 ### [__Pipeline syntax__](https://github.com/kostas-vl/bld/wiki/Pipeline-syntax)
 - [Top level statements](https://github.com/kostas-vl/bld/wiki/Pipeline-syntax#top-level-statements)
