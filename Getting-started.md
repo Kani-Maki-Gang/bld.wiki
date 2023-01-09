@@ -25,6 +25,17 @@ $ cargo build --release
 $ ./target/release/bld --version
 ```
 
+# Musl builds
+Since there are multiple dependencies deployment of bld can be difficult, so the project supports targeting musl for static linking. If you have an existing bld binary locally built/installed then follow the below instructions
+
+```bash
+$ cd musl && ./build
+$ cd .. && bld run -p build-musl.yaml
+$ ls musl/dist/bld
+```
+With the above a new container will be built with all the necessary dependencies for building the project and the bld pipeline will clone the repository, build the binary and the copy it in the musl/dist directory.
+
+If a bld binary is not available, you will have to start a container with the bld-musl-builder and do the steps manually.
 > The project currently targets only Linux. It has not been tested on Windows or Macos.
 
 # Creating a project
