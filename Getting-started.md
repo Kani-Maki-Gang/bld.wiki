@@ -26,7 +26,7 @@ $ ./target/release/bld --version
 ```
 
 ### Musl builds
-Since there are multiple dependencies deployment of bld can be difficult, so the project supports targeting musl for static linking. If you have an existing bld binary locally built/installed then follow the below instructions
+Since there are multiple dependencies deployment of bld can be difficult, so the project supports targeting musl for static linking. If you have an existing bld binary locally built/installed then follow the below instructions. This steps require a docker installation.
 
 ```bash
 $ cd musl && ./build
