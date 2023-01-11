@@ -10,9 +10,12 @@ ability mode.
   * __host__: The host that the server will be exposed to.
   * __port__: The port that the server will be exposed to.
   * __tls__: The start of the tls section with the below options
-     * __cert_-chain__: The path to a certificate file.
+     * __cert_chain__: The path to a certificate file.
      * __private_key__: The path to the private key for the above certificate.
   * __pipelines__: A path to a directory in which the server will store registered pipelines.
+  * __auth__: The authentication section for the server.
+    * __method__: A text option between oauth2 and ldap (work in progress).
+    * __validation_url__: Usable only with the oauth2 method, and is a url that the bld server will use to validate a user.
 
 * __supervisor__: The start of the supervisor section
   * __host__: The host that the supervisor will be exposed to.
@@ -24,11 +27,6 @@ ability mode.
 
 * __logs__: A path to a directory where the logs for each run will be stored.
 * __db__: A path to a directory where the database file for the server will be created.
-
-
-* __auth__: The authentication section for the server.
-  * __method__: A text option between oauth2 and ldap (work in progress).
-  * __validation_url__: Usable only with the oauth2 method, and is a url that the bld server will use to validate a user.
 
 # Remote configuration
 The `remote` section of the config file is an array of servers that can be targeted. The available options are below.
@@ -58,6 +56,9 @@ server:
    tls:
       cert_chain: path/to/server_certificate.crt
       private_key: path/to/server_private.key
+   auth:
+      oauth2
+      url: https://somecool.oauth2provider.com/validate
    pipelines: .bld/server_pipelines
 supervisor:
    host: 127.0.0.1
@@ -66,9 +67,7 @@ supervisor:
       cert_chain: path/to/supervisor_certificate.crt
       private_key: path/to/supervisor_private.key
    workers: 50
-auth:
-   oauth2
-   url: https://somecool.oauth2provider.com/validate
+
 logs: .bld/logs
 db: .bld/db
 docker-url: tcp://127.0.0.1:2376
