@@ -84,9 +84,9 @@ local:
     server:
       host: 127.0.0.1
       port: 6080
-    auth:
-      method: oauth2
-      validation_url: https://api.github.com/user
+      auth:
+        method: oauth2
+        validation_url: https://api.github.com/user
     logs: .bld/logs
     db: .bld/db
     docker_url: tcp://127.0.0.1:2376
