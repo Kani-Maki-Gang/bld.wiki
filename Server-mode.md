@@ -52,9 +52,7 @@ This will start the execution on the server side and keep a web socket connectio
 
 # Authentication
 
-Server mode does not have it's own authentication method but it uses external authentication services. In the future multiple ways of
-authentication will be supported. The only current method is using an existing oauth2 service (Github, Google, Microsoft etc).
-Below is an example of authentication using a Github oauth2 app.
+Server mode does not have it's own authentication method but it uses external authentication services. The only current method is using an existing oauth2 service (currently tested only with GitHub's OAuth apps), with an example below.
 
 ## Configuration of client to login using github
 The below example assumes that a github oauth2 app has been setup.
