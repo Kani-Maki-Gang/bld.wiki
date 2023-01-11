@@ -80,7 +80,6 @@ remote:
 This will send a request to the provided validation url in order to fetch the user info.
 ```yaml
 local:
-    enable_server: true
     server:
       host: 127.0.0.1
       port: 6080
