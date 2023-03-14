@@ -8,7 +8,6 @@ The list of top level sections for a pipeline are:
 - __dispose__(optional): A boolean value that when set to true will not clean up after a run. 
    - For machine runs a temporary directory is created under the `.bld/tmp/` path with a uuid directory for the run.
    - For container runs the container itself will not be stopped and removed.
-- __working_dir__(optional): The working directory for each executing step, unless it's override by a step.
 - __variables__(optional): An array of variables that can be used to dynamically replace sections of a step command.
 - __environment__(optional): An array of environment variables that will be set when executing a step command.
 - __artifacts__(optional): An array that can configure operations for sending or fetching artifacts from a `container`.
@@ -24,6 +23,7 @@ version: 1
 
 steps:
 - name: List all content of target_directory
+  working_dir: /home/user/target_directory
   exec:
   - ls
 ```
@@ -36,7 +36,6 @@ Based on the previous example, that was rather specific, we could enhance our pi
 ```yaml
 name: Example pipeline with variables 1
 runs_on: machine
-working_dir: bld:var:directory
 version: 1
 
 variables:
@@ -44,6 +43,7 @@ variables:
 
 steps:
 - name: List all content of target_directory
+  working_dir: bld:var:directory
   exec:
   - ls
 ```
